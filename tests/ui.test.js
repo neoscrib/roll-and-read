@@ -161,3 +161,19 @@ test('blocked browser storage leaves the game fully playable', t => {
   assert.equal($('#read-count').textContent, '1');
   assert.match($('.saved-note').textContent, /this visit/);
 });
+
+test('Print opens the native print dialog without changing the board or saved progress', t => {
+  const { $, window, change } = setup(t);
+  change('#grade', '8');
+  $('.word-button').click();
+  const wordsBefore = $('#word-rows').textContent;
+  const savedBefore = window.localStorage.getItem(STORAGE_KEY);
+  let calls = 0;
+  window.print = () => { calls++; };
+  $('#print-board').click();
+  assert.equal(calls, 1);
+  assert.equal($('#print-grade').textContent, 'Grade 8');
+  assert.equal($('#word-rows').textContent, wordsBefore);
+  assert.equal($('#read-count').textContent, '1');
+  assert.equal(window.localStorage.getItem(STORAGE_KEY), savedBefore);
+});

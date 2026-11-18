@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f8f2" />
+    <meta name="theme-color" content="#151b19" />
     <meta name="description" content="A little roll, a new word, a big win. Practice reading with a colorful, interactive word board for kindergarten through grade 12." />
     <title>Roll & Read — Little rolls. Big reading wins.</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,10 @@
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span>roll <span class="brand-amp">&</span> read<span class="brand-period">.</span></span>
         </a>
-        <span class="header-note"><span class="little-star" aria-hidden="true">✦</span> Small steps. Big discoveries.</span>
+        <div class="header-actions">
+          <span class="header-note"><span class="little-star" aria-hidden="true">✦</span> Small steps. Big discoveries.</span>
+          <button class="print-button" id="print-board" type="button" title="Print the current board as a black-and-white worksheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7zM17 11h.01" /></svg>Print</button>
+        </div>
       </header>
 
       <main>
@@ -42,6 +45,12 @@
           <div><span class="step-number">3</span><p><strong>Make it colorful</strong><span>Click the word you read!</span></p></div>
           <span class="how-to-sparkle" aria-hidden="true">✳</span>
         </section>
+
+        <header class="print-header">
+          <div class="print-title-row"><h2>Roll & Read</h2><p id="print-grade">Kindergarten</p></div>
+          <p class="print-details">Name: ______________________________ <span>Date: __________________</span></p>
+          <p class="print-instructions">Roll a die. Read a word in its column. Color the word you read!</p>
+        </header>
 
         <div class="play-layout">
           <section class="board-card" aria-label="Reading board">

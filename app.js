@@ -98,6 +98,7 @@ function renderBoard() {
   $('#word-rows').replaceChildren(...rows);
   $('.board-card').classList.toggle('long-words', Number(state.grade) >= 3);
   $('#grade').value = state.grade;
+  $('#print-grade').textContent = WORD_SETS[state.grade].label;
   updateColumnHighlight();
   updateProgress();
 }
@@ -249,6 +250,7 @@ function confirmAction(action) {
 
 $('#new-words').addEventListener('click', () => confirmAction('new'));
 $('#clear-board').addEventListener('click', () => confirmAction('clear'));
+$('#print-board').addEventListener('click', () => window.print());
 $('#reset-dialog').addEventListener('close', () => {
   if ($('#reset-dialog').returnValue === 'reset') pendingAction === 'new' ? newWords() : clearBoard();
   pendingAction = null;
