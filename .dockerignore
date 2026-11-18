@@ -1,0 +1,10 @@
+.git
+.github
+.openai
+node_modules
+dist
+tests
+README.md
+*.tar.gz
+.env
+.env.*

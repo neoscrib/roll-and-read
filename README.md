@@ -21,6 +21,27 @@ npm run preview
 
 The build copies the six public files into `dist/`, ready for static hosting. Development and building need no packages; `npm install` installs the DOM emulator used by the interaction tests.
 
+## Docker and GHCR
+
+Build and run locally:
+
+```sh
+docker build -t roll-and-read .
+docker run --rm -p 8080:80 roll-and-read
+```
+
+Open http://localhost:8080. The multi-stage image builds the static site with Node.js and serves it with nginx on port 80.
+
+The workflow in `.github/workflows/docker.yml` builds and pushes to GHCR on every push to `main`. It can also be started manually from the repository's **Actions** tab. It publishes `ghcr.io/neoscrib/roll-and-read:latest` and `ghcr.io/neoscrib/roll-and-read:sha-<full-commit-sha>`. The image name is derived from the repository, so forks use their own owner and repository name.
+
+Authentication uses the built-in `GITHUB_TOKEN` with `packages: write`; no additional repository secret is needed. Once the workflow has published an image, run it with:
+
+```sh
+docker run --rm -p 8080:80 ghcr.io/neoscrib/roll-and-read:latest
+```
+
+For a private GHCR package, authenticate with `docker login ghcr.io` using a token with `read:packages` before pulling. To allow anonymous pulls, change the package's visibility to public in GitHub's package settings.
+
 ## Play
 
 1. Choose Kindergarten or grades 1–12.
