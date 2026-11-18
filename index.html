@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f2" />
+    <meta name="description" content="A little roll, a new word, a big win. Practice reading with a colorful, interactive word board for kindergarten through grade 12." />
+    <title>Roll & Read — Little rolls. Big reading wins.</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Roll and Read home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>roll <span class="brand-amp">&</span> read<span class="brand-period">.</span></span>
+        </a>
+        <span class="header-note"><span class="little-star" aria-hidden="true">✦</span> Small steps. Big discoveries.</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE PLAY. A LITTLE PRACTICE.</div>
+            <h1 id="page-title">Little rolls. <span>Big reading wins.</span></h1>
+            <p>Pick a grade, grab a die, and let the words come to life.</p>
+          </div>
+          <div class="intro-doodle" aria-hidden="true">
+            <span class="doodle-star">✧</span>
+            <span class="doodle-caption">You’ve got this!</span>
+            <svg viewBox="0 0 120 55" fill="none"><path d="M10 10C20 39 71 50 102 18M86 19l19-5-2 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+        </section>
+
+        <section class="how-to" aria-label="How to play">
+          <div><span class="step-number">1</span><p><strong>Roll a die</strong><span>A real one or ours below.</span></p></div>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <div><span class="step-number">2</span><p><strong>Read a word</strong><span>Choose one in that column.</span></p></div>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <div><span class="step-number">3</span><p><strong>Make it colorful</strong><span>Click the word you read!</span></p></div>
+          <span class="how-to-sparkle" aria-hidden="true">✳</span>
+        </section>
+
+        <div class="play-layout">
+          <section class="board-card" aria-label="Reading board">
+            <div class="board-toolbar">
+              <div class="grade-control">
+                <label for="grade">I’M READING AT</label>
+                <div class="select-wrap">
+                  <select id="grade" aria-describedby="grade-note">
+                    <option value="K">Kindergarten</option>
+                    <option value="1">Grade 1</option><option value="2">Grade 2</option>
+                    <option value="3">Grade 3</option><option value="4">Grade 4</option>
+                    <option value="5">Grade 5</option><option value="6">Grade 6</option>
+                    <option value="7">Grade 7</option><option value="8">Grade 8</option>
+                    <option value="9">Grade 9</option><option value="10">Grade 10</option>
+                    <option value="11">Grade 11</option><option value="12">Grade 12</option>
+                  </select>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
+                </div>
+              </div>
+              <div class="board-actions">
+                <button class="quiet-button" id="new-words" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3m-4-4 4 4-4 4M4 17h3c1.5 0 2.7-1.5 3.8-3.5M13 10c1.3-1.8 2.5-3 4-3h3m-4-4 4 4-4 4" /></svg><span>New words</span></button>
+                <span class="action-divider"></span>
+                <button class="quiet-button" id="clear-board" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg><span>Start over</span></button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table id="word-board" aria-label="Roll and read: six die columns and five rows of words">
+                <thead><tr id="dice-headers"></tr></thead>
+                <tbody id="word-rows"></tbody>
+              </table>
+            </div>
+
+            <div class="board-footer">
+              <div class="progress-copy"><span class="progress-star" aria-hidden="true">✦</span><span><strong id="read-count">0</strong> of 30 words read</span></div>
+              <div class="progress-track" role="progressbar" aria-label="Words read" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="progress-fill"></span></div>
+              <span id="encouragement">Every word is a little win.</span>
+            </div>
+          </section>
+
+          <aside class="play-tools" aria-label="Your game tools">
+            <section class="color-card" aria-labelledby="color-title">
+              <div class="tool-heading"><span class="tool-icon" aria-hidden="true">✿</span><h2 id="color-title">Your words, your colors.</h2></div>
+              <p>Pick a color. Tap a word. Ta-da!</p>
+              <div class="swatches" id="swatches" role="group" aria-label="Word color"></div>
+              <div class="color-extras">
+                <label class="custom-color"><span class="rainbow-swatch"><input id="custom-color" type="color" value="#c8e3cf" aria-label="Choose a custom word color" /></span><span>Custom color</span></label>
+                <button class="eraser-button" id="eraser" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 14 9-10a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-8 9H9l-5-4a2 2 0 0 1 0-3Zm4-4 9 8M12 21h10" /></svg>Erase</button>
+              </div>
+              <div class="color-tip" id="color-tip">Tap a colored word again to clear it.</div>
+            </section>
+
+            <section class="roll-card" aria-labelledby="roll-title">
+              <span class="roll-sparkle sparkle-one" aria-hidden="true">✧</span>
+              <span class="roll-sparkle sparkle-two" aria-hidden="true">✦</span>
+              <h2 id="roll-title">Let’s roll!</h2>
+              <p>No die? No problem.</p>
+              <div class="big-die-wrap"><span class="die big-die" id="virtual-die" aria-hidden="true"></span></div>
+              <p class="roll-result" id="roll-result">A new word is just a roll away.</p>
+              <button class="roll-button" id="roll-die" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg>Roll for me<span aria-hidden="true">↗</span></button>
+            </section>
+            <p class="gentle-note"><span aria-hidden="true">♡</span> Go at your pace. You’re doing great.</p>
+          </aside>
+        </div>
+
+        <p class="grade-note" id="grade-note">Made for growing readers, from K to 12. <span>Choose the level that feels right for you.</span></p>
+        <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+      </main>
+
+      <footer class="site-footer"><span>More play. More confidence. More <span class="footer-word">possibility.</span></span><span class="saved-note"><span></span> Progress saved on this browser</span></footer>
+    </div>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+      <form method="dialog">
+        <span class="dialog-flower" aria-hidden="true">✳</span>
+        <h2 id="reset-title">A fresh start?</h2>
+        <p id="reset-description">This will clear the colors on this board. Your words will stay right here.</p>
+        <div class="dialog-actions"><button value="cancel" class="cancel-button">Keep reading</button><button value="reset" class="confirm-button">Clear colors</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>
