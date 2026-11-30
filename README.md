@@ -42,6 +42,14 @@ docker run --rm -p 8080:80 ghcr.io/neoscrib/roll-and-read:latest
 
 For a private GHCR package, authenticate with `docker login ghcr.io` using a token with `read:packages` before pulling. To allow anonymous pulls, change the package's visibility to public in GitHub's package settings.
 
+## GitOps deployment
+
+The game runs at https://rr.myapps.dev. Its Kubernetes Deployment, Service and HTTPRoute are managed by Flux from private `neoscrib/homelab-gitops`, not from this source repository.
+
+Successful main builds publish a full-SHA GHCR tag, then dispatch the private GitOps image updater with the app ID and actual published tag. The updater validates and commits the YAML image selection; Flux deploys that Git change automatically. PRs test without publishing or deploying. The public source/package stay public, while the GitOps repository and dispatch credential remain private.
+
+See [.github/GITOPS.md](.github/GITOPS.md) for the Actions Secret, verification and rollback. Do not manually apply the old source `k8s/` manifest alongside Flux. Browser progress is localStorage and survives server deployments.
+
 ## Play
 
 1. Choose Kindergarten or grades 1–12.
